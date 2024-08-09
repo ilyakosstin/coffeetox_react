@@ -1,9 +1,9 @@
 {
     "generated_password_length": 10,
     "feed_limit": 4,
-    "email_confirmation": true,
     "bcrypt_salt": 5,
     "host_url": "0.0.0.0",
+    "email_confirmation": true,
     "port": 443,
     "ssl": true,
     "vite_dev": false,

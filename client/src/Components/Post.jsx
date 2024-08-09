@@ -16,10 +16,13 @@ import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import FormattedText from './FormattedText.jsx';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import {PSWP_obj} from "./Pswp.jsx"
+import Poll from './Poll.jsx';
 
 import PhotoSwipeVideoPlugin from '../photoswipe-video-plugin.esm.js';
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import 'photoswipe/style.css';
+
+import { CfxBox } from './CfxBaseComponents.jsx';
 
 const postContext = createContext({})
 const DEFAULT_VISIBLE_THREADS = 5
@@ -148,7 +151,7 @@ function PostVisualFiles({files, isCompact}) {
         return <></>
     else if(w.nVisual == 1) {
         return (
-            <div id={galleryId} className={"w-full bg-gray-100 rounded-lg overflow-hidden"}>
+            <div id={galleryId} className={"w-full bg-cfx-box rounded-lg overflow-hidden"}>
                 {w.nImages == 1 && (
                     <PSWP_obj 
                         src={fileURL(w.images[0].id)}
@@ -194,7 +197,7 @@ function PostVisualFiles({files, isCompact}) {
                         isCropped={true}
                         innersx={{
                             objectFit: 'cover',
-                            background: 'grey'
+                            background: 'rgb(var(--cfx-box))'
                         }}
                         outersx={{
                             maxHeight: isCompact? '150px' : '225px',
@@ -212,7 +215,7 @@ function PostVisualFiles({files, isCompact}) {
                         isCropped={true}
                         innersx={{
                             objectFit: 'cover',
-                            background: 'grey'
+                            background: 'rgb(var(--cfx-box))'
                         }}
                         outersx={{
                             maxHeight: isCompact? '150px' : '225px',
@@ -250,16 +253,17 @@ function PostAudioFiles({files}) {
         return <></>
     
     return (
-        <div className="flex flex-column gap-1">
+        <div className="grid gap-x-1 gap-y-1" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))'}}>
             {audio.map((f) => (
-                <div className="bg-gray-300 p-2 rounded-lg flex flex-col gap-1 overflow-hidden w-[400px] max-w-full" key={f.id}>
+                <CfxBox className="flex flex-col gap-1 w-full max-w-[400px] justify-between" key={f.id}>
                     <span>{f.filename}</span>
                     <audio className="w-full" controls><source src={fileURL(f.id)} type={f.content_type}/></audio>
-                </div>
+                </CfxBox>
             ))}
         </div>
     )
 }
+
 
 function PostStatsBar({nLikes, nDislikes, nViews, nReposts, nComments, myInitialReaction, onComment}) {
     const { currentUser } = useContext(cfxContext)
@@ -837,11 +841,15 @@ export default function Post({ data, isCompact}) {
 
     return (
         <postContext.Provider value={{postId: data.id}}>
-            <div className="bg-gray-200 shadow-md rounded-lg p-3 w-full flex flex-col gap-2">
+            <CfxBox className="shadow-md w-full p-3 flex flex-col gap-2">
+
+                {Date.now() < new Date(data.created_at) && (
+                    <span className="text-lg text-green-700">Отложен</span>
+                )}
+
                 <div className="w-full flex justify-between items-start">
                     <AvatarNameDescriptionWidget user={data.author} description={getPostDatetimeLabel(new Date(data.created_at))}/>
                     {!isCompact && <IconButton onClick={e => setActionMenuAnchor(e.currentTarget)}><MoreHorizIcon/></IconButton>}
-
                 </div>
                 <FormattedText text={data.text} title={data.title} renderAttachments={true}/>
                 <PostVisualFiles files={data.files} isCompact={isCompact}/>
@@ -851,6 +859,8 @@ export default function Post({ data, isCompact}) {
                 {data.fwd_post && (
                     <Post data={data.fwd_post} isCompact={true}/>
                 )}
+
+                {data.poll && <Poll data={data.poll}/> }
 
                 { !isCompact && (
                     <>
@@ -870,7 +880,7 @@ export default function Post({ data, isCompact}) {
                         />
                     </>
                 )}
-            </div>
+            </CfxBox>
 
             <Menu
                 id="action-menu"
@@ -878,6 +888,22 @@ export default function Post({ data, isCompact}) {
                 open={Boolean(actionMenuAnchor)}
                 onClose={() => setActionMenuAnchor(null)}
             >
+                <MenuItem 
+                    onClick={() => {
+                        showReactions()
+                        setActionMenuAnchor(null)
+                    }}
+                >
+                    Реакции
+                </MenuItem>
+                <MenuItem 
+                    onClick={() => {
+                        navigator.clipboard.writeText(hostURL('/post/' + data.id))
+                        setActionMenuAnchor(null)
+                    }}
+                >
+                    Копировать ссылку
+                </MenuItem>
                 {currentUser && currentUser.id == data.author.id && (
                     <MenuItem 
                         onClick={() => {
@@ -887,14 +913,6 @@ export default function Post({ data, isCompact}) {
                             Удалить
                         </MenuItem>
                 )}
-                <MenuItem 
-                    onClick={() => {
-                        showReactions()
-                        setActionMenuAnchor(null)
-                    }}
-                >
-                    Реакции
-                </MenuItem>
             </Menu>
 
             <Dialog

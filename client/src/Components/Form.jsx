@@ -1,7 +1,7 @@
 import '../index.css'
 import { useForm, FormProvider } from 'react-hook-form'
 import {useState} from 'react'
-import { Link } from '@mui/material'
+import { Link, Button } from '@mui/material'
 
 export default function Form({onSubmit, children, submitButtonLabel, hints, methodsRef, defaultValues, values, className}) {
     const methods = useForm({
@@ -31,26 +31,31 @@ export default function Form({onSubmit, children, submitButtonLabel, hints, meth
             noValidate
             className={className}
           >
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 items-start">
                 {children}
             </div>
 
-            {message && <span>{message}</span>}
+            {message && <span className="block mt-2">{message}</span>}
 
             {hints && hints.length && (
-              <ul className="mt-5">
+              <ul className="mt-3">
                 {hints.map((h, i) => (
                   <li key={i}>
-                    {h.action && <Link component="button" onClick={h.action}>{h.label}</Link>}
-                    {!h.action && <Link href={h.url}>{h.label}</Link>}
+                    <Link
+                      onClick={h.action}
+                      href={h.url}
+                    >
+                      {h.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
             )}
 
-            <div className="mt-5">
-              <button onClick={handledSubmit} className="flex items-center gap-1 p-5 font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-800">{submitButtonLabel ?? 'Submit'}</button>
+            <div className="mt-5 mb-6">
+              <Button type="submit" onClick={handledSubmit} variant="contained">{submitButtonLabel ?? 'Submit'}</Button>
             </div>
+
           </form>
         </FormProvider>
     
