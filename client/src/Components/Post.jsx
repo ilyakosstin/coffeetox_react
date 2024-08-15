@@ -440,7 +440,7 @@ function PostCommentThread({main, comments, nShownComments, manager}) {
 
                 <div className="text-sm flex gap-2">
 
-                    <span className="text-gray-700">{getPostDatetimeLabel(main.created_at)}</span>
+                    <span className="opacity-70">{getPostDatetimeLabel(main.created_at)}</span>
 
                     {currentUser && currentUser.id > 0 && (
                         <Link 
@@ -834,9 +834,9 @@ export default function Post({ data, isCompact}) {
 
     if (isDeleted)
         return (
-            <div className="bg-gray-200 shadow-md rounded-lg p-3 w-full flex flex-col gap-2">
+            <CfxBox className="shadow-md w-full flex flex-col gap-2">
                 Пост был удален.
-            </div>
+            </CfxBox>
         )
 
     return (
