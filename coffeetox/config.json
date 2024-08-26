@@ -12,5 +12,8 @@
     "email_sender": "",
     "email_app_pw": "",
     "email_conf_lifetime_minutes": 5,
-    "user_files_folder": "user_files"
+    "user_files_folder": "user_files",
+    "yoomoney_token": "",
+    "yoomoney_account_id": "",
+    "ebl_to_roubles": 8.5397
 }

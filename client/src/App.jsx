@@ -14,7 +14,8 @@ import NewSoundtrack from './Pages/Music/NewSoundtrack'
 import NewPlaylist from './Pages/Music/NewPlaylist'
 import ListenPlaylist from './Pages/Music/ListenPlaylist'
 import Music from './Pages/Music/Music'
-
+import Ebank from './Pages/Ebank'
+import CardStyleDemo from './Pages/CardStyleDemo'
 import Subscriptions from './Pages/Subscriptions'
 import ResetPassword from './Pages/ResetPassword'
 import ResetPasswordResult from './Pages/ResetPasswordResult'
@@ -138,6 +139,7 @@ export default function App() {
                         <li><Link href="/?subscribed_only=1">Подписки</Link></li>
                         <li><Link href="/new_post">Создать пост</Link></li>
                         <li><Link href="/music">Музыка</Link></li>
+                        <li><Link href="/ebank">Ебанк</Link></li>
                         <li><Link href="/settings">Настройки</Link></li>
                         <li><Link href="/capytaire">Каписьянс</Link></li>
                     </ul>
@@ -165,7 +167,8 @@ export default function App() {
                             <Route path="/reset_password_start" element={<ResetPassword/>}/>
                             <Route path="/reset_password_result" element={<ResetPasswordResult/>}/>
                             <Route path="/subscriptions" element={<Subscriptions/>}/>
-
+                            <Route path="/ebank" element={<Ebank/>}/>
+                            <Route path="/card_style_demo" element={<CardStyleDemo/>}/>
                             <Route path="/new_st" element={<NewSoundtrack/>}/>
                             <Route path="/listen_st/:id" element={<ListenST/>}/>
                             <Route path="/new_pllt" element={<NewPlaylist/>}/>
@@ -227,6 +230,15 @@ export default function App() {
                                 </ListItemText>
                             </ListItemButton>
                         </ListItem>
+
+                        <ListItem>
+                            <ListItemButton href="/ebank">
+                                <ListItemText>
+                                    Ебанк
+                                </ListItemText>
+                            </ListItemButton>
+                        </ListItem>
+
 
                         <ListItem>
                             <ListItemButton href="/music">
