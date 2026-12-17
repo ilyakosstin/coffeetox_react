@@ -2,3 +2,8 @@ coffeetox.db
 user_files/*
 ssl/*
 coffeetox/migrations/
+
+# Local configuration and Python bytecode
+/config.py
+__pycache__/
+*.pyc

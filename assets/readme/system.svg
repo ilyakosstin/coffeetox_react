@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="706" viewBox="0 0 1200 706" role="img" aria-labelledby="title desc">
+  <title id="title">Архитектура CoffeeTox</title>
+  <desc id="desc">React в браузере обменивается HTTP-запросами и ответами с Flask. Flask работает с SQLite, файлами на диске, SMTP и ЮMoney.</desc>
+  <rect width="1200" height="706" rx="26" fill="#ece0d1"/>
+  <g font-family="system-ui, DejaVu Sans, sans-serif" text-anchor="middle">
+    <g fill="none" stroke="#805138" stroke-width="6">
+      <path d="M600 188v106M590 200l10-12 10 12M590 282l10 12 10-12"/>
+      <path d="M600 457v49H232v39m-10-12 10 12 10-12"/>
+      <path d="M600 457v88m-10-12 10 12 10-12"/>
+      <path d="M600 457v49h368v39m-10-12 10 12 10-12"/>
+    </g>
+    <rect x="250" y="60" width="700" height="118" rx="24" fill="#f9f2ea" stroke="#805138" stroke-width="3"/>
+    <text x="600" y="112" fill="#3b312b" font-size="50" font-weight="700">Браузер · React</text>
+    <text x="600" y="152" fill="#684d40" font-size="35">Страницы и компоненты</text>
+    <text x="575" y="253" fill="#684d40" font-size="41" text-anchor="end">HTTP(S)</text>
+    <text x="624" y="253" fill="#684d40" font-size="41" text-anchor="start">HTML · JSON</text>
+    <rect x="250" y="305" width="700" height="152" rx="24" fill="#3b312b"/>
+    <text x="600" y="369" fill="#f9f2ea" font-size="54" font-weight="700">Сервер · Flask</text>
+    <text x="600" y="422" fill="#ece0d1" font-size="38">Сборка React · API · Сессии</text>
+    <g fill="#f9f2ea" stroke="#805138" stroke-width="3">
+      <rect x="60" y="558" width="344" height="88" rx="24"/>
+      <rect x="428" y="558" width="344" height="88" rx="24"/>
+      <rect x="796" y="558" width="344" height="88" rx="24"/>
+    </g>
+    <g fill="#3b312b" font-size="42" font-weight="650">
+      <text x="232" y="618">SQLite</text>
+      <text x="600" y="618">Загрузки</text>
+      <text x="968" y="618" font-size="37">SMTP · ЮMoney</text>
+    </g>
+  </g>
+</svg>
